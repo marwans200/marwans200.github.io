@@ -416,6 +416,7 @@ h1, h2, h3 {
 /* Sections */
 .section {
   padding: 36px 0 18px;
+  scroll-margin-top: 84px;
 }
 
 .section-head {
@@ -563,6 +564,101 @@ h1, h2, h3 {
 
 .lane-bars.cyan i { background: #d4d43a; }
 .lane-bars.green i { background: #f2f2e4; }
+
+/* About & Focus Sections */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.about-story {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-story p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.about-story p strong {
+  color: var(--text);
+}
+
+.spec-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.spec-card h3 {
+  font-size: 1.1rem;
+}
+
+.spec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-elev-2);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+}
+
+.spec-key {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.spec-val {
+  text-align: right;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.focus-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+}
+
+.focus-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.focus-card h3 {
+  font-size: 1.08rem;
+}
+
+.focus-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
 
 /* Featured Grid */
 .featured-grid {
@@ -823,11 +919,16 @@ h1, h2, h3 {
 
 @media (max-width: 960px) {
   .hero,
+  .about-grid,
   .spotlight-card,
   .repo-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .hero {
+  .focus-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero,
+  .about-grid {
     grid-template-columns: 1fr;
   }
   .spotlight-card {
@@ -837,6 +938,7 @@ h1, h2, h3 {
 
 @media (max-width: 700px) {
   .featured-grid,
+  .focus-grid,
   .repo-grid,
   .two-col-grid {
     grid-template-columns: 1fr;

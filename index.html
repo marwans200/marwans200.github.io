@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>marwans200 — Audio DSP, Hardware, VR &amp; Systems</title>
-  <meta name="description" content="Marwan Abdul Azeez (marwans200) — Audio DSP tools, embedded Arduino/ESP32 hardware, SteamVR drivers, and StemScribe Web.">
+  <title>Marwan Abdul Azeez (marwans200)</title>
+  <meta name="description" content="Personal page of Marwan Abdul Azeez (marwans200) — hobbyist engineer into audio DSP, microcontrollers, VR, and low-level systems.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -22,9 +22,10 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#tools">Tools</a>
-        <a href="#builds">Featured Builds</a>
-        <a href="#repos">GitHub Repos</a>
+        <a href="#about">About</a>
+        <a href="#focus">Interests</a>
+        <a href="#builds">Tools &amp; Builds</a>
+        <a href="#repos">GitHub</a>
         <a href="./stemscribe/" class="nav-pill">
           <span class="led" aria-hidden="true"></span>
           StemScribe Web
@@ -37,31 +38,31 @@
   </header>
 
   <main class="container">
-    <!-- Hero -->
+    <!-- Hero: Personal Introduction First -->
     <section class="hero">
       <div class="hero-copy">
         <div class="status-pill mono">
           <span class="led" aria-hidden="true"></span>
-          BUILDING AUDIO DSP · EMBEDDED · VR · SYSTEMS
+          HEY, I'M MARWAN // @MARWANS200
         </div>
         <h1>
           Marwan Abdul Azeez
-          <span class="hero-subline">Tinkering with <span class="accent">sound</span>, <span class="accent-cyan">silicon</span>, and <span class="accent">virtual worlds</span>.</span>
+          <span class="hero-subline">Hobbyist builder tinkering with <span class="accent">sound</span>, <span class="accent">hardware</span>, and <span class="accent">code</span>.</span>
         </h1>
         <p class="lead">
-          Hobbyist engineer building low-latency Android audio apps, Arduino &amp; ESP32 hardware controllers, custom OpenVR drivers, and browser-ready music tools.
+          I build things mostly out of curiosity—connecting guitars to Android phones, wiring Arduinos to analog meters and piezo drums, hacking on SteamVR drivers, and making small tools I actually want to use.
         </p>
 
         <div class="cta-row">
-          <a class="btn btn-primary" href="./stemscribe/">
-            <span>Launch StemScribe Web</span>
-            <span aria-hidden="true">→</span>
+          <a class="btn btn-primary" href="#about">
+            <span>More About Me</span>
+            <span aria-hidden="true">↓</span>
           </a>
           <a class="btn btn-secondary" href="https://github.com/marwans200" target="_blank" rel="noopener">
             <span>github.com/marwans200</span>
             <span aria-hidden="true">↗</span>
           </a>
-          <a class="btn btn-ghost" href="./pocketstudio/">Pocket Studio</a>
+          <a class="btn btn-ghost" href="./stemscribe/">StemScribe Web</a>
         </div>
       </div>
 
@@ -84,20 +85,20 @@
 
         <div class="telemetry-grid">
           <div class="telemetry-cell">
+            <span class="telemetry-label mono">STYLE</span>
+            <span class="telemetry-val accent">Hobbyist Maker</span>
+          </div>
+          <div class="telemetry-cell">
             <span class="telemetry-label mono">PUBLIC REPOS</span>
             <span class="telemetry-val" id="gh-repo-count">9</span>
           </div>
           <div class="telemetry-cell">
-            <span class="telemetry-label mono">WEB TOOL</span>
-            <span class="telemetry-val accent">StemScribe</span>
+            <span class="telemetry-label mono">PLAYGROUNDS</span>
+            <span class="telemetry-val">Audio &amp; Embedded</span>
           </div>
           <div class="telemetry-cell">
-            <span class="telemetry-label mono">FOCUS</span>
-            <span class="telemetry-val">DSP / Embedded</span>
-          </div>
-          <div class="telemetry-cell">
-            <span class="telemetry-label mono">VR STACK</span>
-            <span class="telemetry-val accent-cyan">OpenVR / GLES</span>
+            <span class="telemetry-label mono">ALSO INTO</span>
+            <span class="telemetry-val accent">VR &amp; Low-Level</span>
           </div>
         </div>
 
@@ -109,96 +110,123 @@
       </aside>
     </section>
 
-    <!-- Live Web Tool Spotlight -->
-    <section id="tools" class="section">
+    <!-- 01 // About Me -->
+    <section id="about" class="section">
       <div class="section-head">
         <div>
-          <span class="eyebrow mono">01 // RUN IN YOUR BROWSER</span>
-          <h2>Interactive Web Tool</h2>
+          <span class="eyebrow mono">01 // ABOUT ME</span>
+          <h2>Who I Am</h2>
         </div>
-        <a class="text-link mono" href="./stemscribe/">Open full workspace →</a>
       </div>
 
-      <article class="card spotlight-card">
-        <div class="spotlight-main">
-          <div class="badge-row">
-            <span class="badge badge-live">LIVE WEB EDITION</span>
-            <span class="badge">100% Client-Side</span>
-            <span class="badge">Web Audio + MusicXML</span>
-          </div>
-          <h3>StemScribe Web — Audio-to-MIDI &amp; Sheet Music Transcriber</h3>
+      <div class="about-grid">
+        <article class="card about-story">
           <p>
-            Adapted from the local Windows <strong>StemScribe</strong> app (PySide6 + Demucs + Basic Pitch ONNX). Drop in any audio file or test the built-in synth riffs right in your browser: isolate frequency/Mid-Side bands, transcribe pitched notes &amp; drum hits, suppress distorted guitar overtones, preview on an interactive piano roll, render sheet music, and export <code>.mid</code>, <code>.musicxml</code>, <code>.svg</code>, or <code>.wav</code>.
+            My GitHub bio literally just says <strong>"Hobby"</strong>—and that sums up how I approach engineering pretty well. Most of what I make starts as a weekend "wait, can I actually get this working?" experiment.
           </p>
-          <ul class="feature-chips">
-            <li>DSP Band &amp; Mid/Side Isolation</li>
-            <li>Distortion Harmonic Suppression (+12/+19/+24)</li>
-            <li>Monophonic Lead &amp; 1/16 Quantize</li>
-            <li>MIDI + Sheet Music Export</li>
-          </ul>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="./stemscribe/">Open StemScribe Web →</a>
-            <a class="btn btn-secondary" href="./stemscribe/#demo">Try Built-in Guitar Riff Demo</a>
-          </div>
-        </div>
+          <p>
+            I like working close to the metal and bridging physical hardware with software. Whether that's writing custom USB audio &amp; guitar DSP pipelines on Android, reading piezo triggers on an Arduino Nano, streaming SteamVR to a phone over USB ADB, or writing an assembler for a 16-bit CPU in Digital Logic Sim, I learn best by building the whole thing end-to-end.
+          </p>
+          <p>
+            Outside of coding and soldering, music is a big part of what drives my projects—a lot of my favorite builds exist simply because I wanted a pedalboard, a drum trigger, or a transcription tool tailored to how I play.
+          </p>
+        </article>
 
-        <div class="spotlight-preview" aria-hidden="true">
-          <div class="preview-topbar mono">
-            <span>STEMSCRIBE // WEB ENGINE</span>
-            <span class="accent">BPM 120 · 4/4</span>
-          </div>
-          <div class="preview-lanes">
-            <div class="lane">
-              <span class="lane-label mono">GUITAR</span>
-              <div class="lane-bars">
-                <i style="left:4%;width:14%"></i>
-                <i style="left:22%;width:10%"></i>
-                <i style="left:36%;width:18%"></i>
-                <i style="left:58%;width:12%"></i>
-                <i style="left:74%;width:20%"></i>
-              </div>
+        <aside class="card spec-card" aria-label="Quick profile details">
+          <h3>Quick Profile</h3>
+          <div class="spec-list">
+            <div class="spec-row">
+              <span class="spec-key">NAME</span>
+              <span class="spec-val">Marwan Abdul Azeez</span>
             </div>
-            <div class="lane">
-              <span class="lane-label mono">BASS</span>
-              <div class="lane-bars cyan">
-                <i style="left:4%;width:20%"></i>
-                <i style="left:28%;width:20%"></i>
-                <i style="left:52%;width:20%"></i>
-                <i style="left:76%;width:18%"></i>
-              </div>
+            <div class="spec-row">
+              <span class="spec-key">GITHUB</span>
+              <a class="spec-val text-link mono" href="https://github.com/marwans200" target="_blank" rel="noopener">@marwans200 ↗</a>
             </div>
-            <div class="lane">
-              <span class="lane-label mono">DRUMS</span>
-              <div class="lane-bars green">
-                <i style="left:4%;width:5%"></i>
-                <i style="left:16%;width:5%"></i>
-                <i style="left:28%;width:5%"></i>
-                <i style="left:40%;width:5%"></i>
-                <i style="left:52%;width:5%"></i>
-                <i style="left:64%;width:5%"></i>
-                <i style="left:76%;width:5%"></i>
-                <i style="left:88%;width:5%"></i>
-              </div>
+            <div class="spec-row">
+              <span class="spec-key">LANGUAGES</span>
+              <span class="spec-val mono">C++ · Python · Kotlin · JS</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">HARDWARE</span>
+              <span class="spec-val">Arduino · ESP32 · LoRa · USB OTG</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">INTERESTS</span>
+              <span class="spec-val">Audio DSP · Guitar · VR · CPUs</span>
             </div>
           </div>
-          <div class="preview-foot mono">
-            <span>100% local · zero upload</span>
-            <span>.MID / .MUSICXML / .WAV</span>
-          </div>
-        </div>
-      </article>
+        </aside>
+      </div>
     </section>
 
-    <!-- Featured Projects -->
+    <!-- 02 // What I Tinker With -->
+    <section id="focus" class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow mono">02 // WHAT I TINKER WITH</span>
+          <h2>Areas I Enjoy Exploring</h2>
+        </div>
+      </div>
+
+      <div class="focus-grid">
+        <article class="card focus-card">
+          <span class="focus-num">01 / AUDIO</span>
+          <h3>Music &amp; Audio DSP</h3>
+          <p>Real-time guitar effects, amp modeling, USB UAC1/UAC2 audio interfaces, MIDI controllers, and audio-to-sheet-music transcription.</p>
+        </article>
+
+        <article class="card focus-card">
+          <span class="focus-num">02 / HARDWARE</span>
+          <h3>Microcontrollers</h3>
+          <p>Arduino &amp; ESP32 builds—piezo drum triggers, LoRa RC transmitters, ARGB fan controllers, and USB serial analog gauges.</p>
+        </article>
+
+        <article class="card focus-card">
+          <span class="focus-num">03 / VR</span>
+          <h3>VR &amp; Shaders</h3>
+          <p>Custom C++ OpenVR display/controller drivers, mobile Cardboard VR streaming over Wi-Fi/ADB, and ShaderLab experiments.</p>
+        </article>
+
+        <article class="card focus-card">
+          <span class="focus-num">04 / SYSTEMS</span>
+          <h3>Low-Level &amp; Tools</h3>
+          <p>16-bit CPU assemblers, cross-device Windows/Android utilities, and browser-based tools that run locally with zero bloat.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 // Selected Tools & Builds -->
     <section id="builds" class="section">
       <div class="section-head">
         <div>
-          <span class="eyebrow mono">02 // SELECTED TOOLS &amp; BUILDS</span>
-          <h2>Featured Projects</h2>
+          <span class="eyebrow mono">03 // TOOLS &amp; BUILDS</span>
+          <h2>Things I've Made</h2>
         </div>
+        <a class="text-link mono" href="./stemscribe/">Open StemScribe Web →</a>
       </div>
 
       <div class="featured-grid">
+        <article class="card project-card">
+          <div class="card-top">
+            <span class="tag tag-green mono">LIVE WEB TOOL · AUDIO DSP</span>
+            <span class="card-year mono">BROWSER + DESKTOP</span>
+          </div>
+          <h3>StemScribe (Web &amp; Desktop)</h3>
+          <p>
+            Audio-to-MIDI and sheet music transcriber. Run <strong>StemScribe Web</strong> directly in your browser (DSP band isolation, distortion harmonic cleanup, piano roll, MusicXML/Verovio sheet music, <code>.mid</code>/<code>.wav</code> export) or use the offline Python/Demucs desktop app.
+          </p>
+          <div class="tech-row mono">
+            <span>Web Audio DSP</span>
+            <span>MusicXML / Verovio</span>
+            <span>Demucs + ONNX</span>
+          </div>
+          <div class="card-links">
+            <a href="./stemscribe/">Launch StemScribe Web →</a>
+            <a href="./stemscribe/#demo">Try Guitar Demo →</a>
+          </div>
+        </article>
+
         <article class="card project-card">
           <div class="card-top">
             <span class="tag mono">ANDROID · AUDIO DSP</span>
@@ -242,7 +270,7 @@
 
         <article class="card project-card">
           <div class="card-top">
-            <span class="tag tag-green mono">ARDUINO · WINDOWS · ANDROID</span>
+            <span class="tag mono">ARDUINO · WINDOWS · ANDROID</span>
             <span class="card-year mono">115200 BAUD</span>
           </div>
           <h3>Arduino Media Meter</h3>
@@ -259,34 +287,14 @@
             <span class="muted mono">Local Hardware Build</span>
           </div>
         </article>
-
-        <article class="card project-card">
-          <div class="card-top">
-            <span class="tag mono">PYTHON · ML · PYSIDE6</span>
-            <span class="card-year mono">DESKTOP</span>
-          </div>
-          <h3>StemScribe Desktop</h3>
-          <p>
-            100% offline ML instrument separator and sheet music transcriber for Windows. Separates vocals, drums, bass, guitar, piano, and other using Demucs, transcribes stems via Basic Pitch ONNX, and engraves PDF/MusicXML scores via music21 &amp; Verovio.
-          </p>
-          <div class="tech-row mono">
-            <span>Demucs 6-Stem</span>
-            <span>Basic Pitch ONNX</span>
-            <span>Verovio</span>
-            <span>PySide6</span>
-          </div>
-          <div class="card-links">
-            <a href="./stemscribe/">Try Web Edition →</a>
-          </div>
-        </article>
       </div>
     </section>
 
-    <!-- GitHub Repositories -->
+    <!-- 04 // GitHub Repositories -->
     <section id="repos" class="section">
       <div class="section-head">
         <div>
-          <span class="eyebrow mono">03 // GITHUB PROFILE</span>
+          <span class="eyebrow mono">04 // GITHUB PROFILE</span>
           <h2>Repositories on GitHub</h2>
         </div>
         <div class="filter-bar" role="tablist" aria-label="Filter repositories by category">
@@ -312,6 +320,7 @@
         <a class="mono" href="https://github.com/marwans200" target="_blank" rel="noopener">@marwans200</a>
       </div>
       <div class="footer-links">
+        <a href="#about">About</a>
         <a href="./stemscribe/">StemScribe Web</a>
         <a href="./pocketstudio/">Pocket Studio</a>
         <a href="https://marwans200.github.io/pocketstudio-privacy/" target="_blank" rel="noopener">Privacy Policy</a>
