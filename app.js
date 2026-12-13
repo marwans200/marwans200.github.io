@@ -92,7 +92,7 @@
     },
     {
       name: "marwans200.github.io",
-      description: "Personal GitHub Pages portfolio, project showcase, and browser-based StemScribe Web tool.",
+      description: "Personal GitHub Pages site and project showcase for @marwans200.",
       html_url: "https://github.com/marwans200/marwans200.github.io",
       homepage: "https://marwans200.github.io/",
       language: "HTML / JS",
