@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StemScribe Web — Audio-to-MIDI &amp; Sheet Music Transcriber</title>
+  <meta name="description" content="Client-side Web Audio DSP stem isolation, audio-to-MIDI transcription, distortion harmonic cleanup, piano roll, and MusicXML sheet music by marwans200.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="stemscribe.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">marwans200</span>
+        <span class="brand-tag mono">/ stemscribe</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Portfolio</a>
+        <a href="../#builds">Builds</a>
+        <a href="../#repos">GitHub Repos</a>
+        <a href="https://github.com/marwans200" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container studio-main">
+    <section class="card studio-hero">
+      <div>
+        <div class="eyebrow mono">WEB AUDIO DSP · CLIENT-SIDE TRANSCRIPTION</div>
+        <h1>StemScribe <span class="accent">Web</span></h1>
+        <p>
+          Transcribe audio to MIDI &amp; sheet music directly in your browser with zero server uploads. Includes frequency &amp; Mid/Side DSP band isolation, distortion harmonic suppression, monophonic lead cleanup, interactive playback, and <code>.mid</code> / <code>.musicxml</code> / <code>.svg</code> / <code>.wav</code> export.
+        </p>
+      </div>
+      <div class="studio-note">
+        <strong>Web vs. Desktop Edition:</strong> This browser edition runs fast Web Audio DSP band isolation &amp; spectral/harmonic pitch tracking locally on GitHub Pages. For full 6-stem neural separation (Demucs + Basic Pitch ONNX), use the Python/PySide6 desktop app.
+      </div>
+    </section>
+
+    <div id="status-banner" class="status-banner">Initializing StemScribe Web engine…</div>
+
+    <div class="studio-grid">
+      <!-- Left Controls Sidebar -->
+      <aside class="sidebar-stack">
+        <section id="demo" class="card">
+          <h2 class="panel-title">1. Audio Input</h2>
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop an audio file or click to browse">
+            <div class="dropzone-title">Drop MP3 / WAV / FLAC / OGG</div>
+            <div class="dropzone-sub">or click to choose a local audio file</div>
+          </div>
+          <input id="audio-file-input" type="file" accept="audio/*" class="hidden">
+
+          <div class="demo-row" aria-label="Built-in demo tracks">
+            <button class="demo-btn" data-demo="guitar-riff" type="button">
+              <span>Demo: Overdriven Guitar Riff</span>
+              <span>LOAD</span>
+            </button>
+            <button class="demo-btn" data-demo="bass-drums" type="button">
+              <span>Demo: Bass &amp; Drums Groove</span>
+              <span>LOAD</span>
+            </button>
+            <button class="demo-btn" data-demo="piano-arp" type="button">
+              <span>Demo: Clean Piano Arpeggio</span>
+              <span>LOAD</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="panel-title">2. DSP Stem Focus</h2>
+          <div class="stem-pills" role="group" aria-label="Select DSP stem filter">
+            <button class="stem-pill active" data-stem="guitar" type="button">Guitar / Lead</button>
+            <button class="stem-pill" data-stem="vocals" type="button">Vocals (Center)</button>
+            <button class="stem-pill" data-stem="bass" type="button">Bass (Low-End)</button>
+            <button class="stem-pill" data-stem="piano" type="button">Piano / Keys</button>
+            <button class="stem-pill" data-stem="drums" type="button">Drums (Onsets)</button>
+            <button class="stem-pill" data-stem="full" type="button">Full Mix</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="panel-title">3. Transcription &amp; Cleanup</h2>
+          <div class="control-group">
+            <div class="field-row">
+              <div class="field">
+                <label for="bpm-input">BPM</label>
+                <input id="bpm-input" type="number" min="40" max="220" value="120">
+              </div>
+              <div class="field">
+                <label for="quantize-select">Quantize</label>
+                <select id="quantize-select">
+                  <option value="1/16" selected>1/16</option>
+                  <option value="1/8">1/8</option>
+                  <option value="1/8t">1/8t</option>
+                  <option value="1/4">1/4</option>
+                  <option value="Off">Off</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="check-row">
+              <input id="auto-bpm-check" type="checkbox" checked>
+              <span>Auto-estimate BPM on load</span>
+            </label>
+
+            <div class="field">
+              <label for="sensitivity-range">
+                <span>Onset Threshold</span>
+                <span id="sensitivity-val" class="mono">0.36</span>
+              </label>
+              <input id="sensitivity-range" type="range" min="0.16" max="0.72" step="0.02" value="0.36">
+            </div>
+
+            <div class="field">
+              <label for="min-note-range">
+                <span>Min Note Length</span>
+                <span id="min-note-val" class="mono">75 ms</span>
+              </label>
+              <input id="min-note-range" type="range" min="35" max="250" step="5" value="75">
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="min-midi-input">Min MIDI</label>
+                <input id="min-midi-input" type="number" min="21" max="96" value="36">
+              </div>
+              <div class="field">
+                <label for="max-midi-input">Max MIDI</label>
+                <input id="max-midi-input" type="number" min="36" max="108" value="88">
+              </div>
+            </div>
+
+            <label class="check-row">
+              <input id="suppress-harmonics" type="checkbox" checked>
+              <span>Suppress Distortion Harmonics (+12/+19/+24)</span>
+            </label>
+
+            <label class="check-row">
+              <input id="monophonic-mode" type="checkbox" checked>
+              <span>Monophonic Lead Mode</span>
+            </label>
+
+            <button id="retranscribe-btn" class="btn btn-primary" type="button" style="justify-content:center;">
+              Re-Transcribe Notes
+            </button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="workspace-stack">
+        <section class="card">
+          <div class="transport-bar">
+            <div class="transport-actions">
+              <button id="play-midi-btn" class="btn btn-primary btn-sm" type="button">▶ Play MIDI</button>
+              <button id="play-audio-btn" class="btn btn-secondary btn-sm" type="button">▶ Play DSP Stem</button>
+              <button id="stop-btn" class="btn btn-ghost btn-sm" type="button">■ Stop</button>
+            </div>
+            <div class="stats-strip">
+              <span class="stat-chip">Notes: <strong id="stat-notes">0</strong></span>
+              <span class="stat-chip">BPM: <strong id="stat-bpm">120</strong></span>
+              <span class="stat-chip">Len: <strong id="stat-duration">0.0s</strong></span>
+              <span class="stat-chip">Score: <strong id="stat-engine">Built-in SVG</strong></span>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" style="margin-top: 12px;">
+            <canvas id="waveform-canvas" class="viz-canvas" height="96"></canvas>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="tabs-bar">
+            <div class="tab-group" role="tablist">
+              <button class="tab-btn active" data-tab="piano-roll" type="button">Piano Roll</button>
+              <button class="tab-btn" data-tab="sheet-music" type="button">Sheet Music</button>
+            </div>
+
+            <div class="export-row">
+              <button id="dl-midi-btn" class="btn btn-secondary btn-sm" type="button">Download .MID</button>
+              <button id="dl-xml-btn" class="btn btn-secondary btn-sm" type="button">Download .MusicXML</button>
+              <button id="dl-svg-btn" class="btn btn-secondary btn-sm" type="button">Download .SVG</button>
+              <button id="dl-wav-btn" class="btn btn-ghost btn-sm" type="button">Stem .WAV</button>
+            </div>
+          </div>
+
+          <div id="piano-roll-panel" class="canvas-wrap">
+            <canvas id="piano-roll-canvas" class="viz-canvas" height="270"></canvas>
+          </div>
+
+          <div id="sheet-panel" class="hidden">
+            <div id="score-surface" class="score-surface"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>StemScribe Web · Built by <a class="text-link" href="https://github.com/marwans200" target="_blank" rel="noopener">@marwans200</a></span>
+      <div class="footer-links">
+        <a href="../">Portfolio</a>
+        <a href="../pocketstudio/">Pocket Studio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Optional Verovio WASM engraver; falls back gracefully to built-in SVG staff renderer if blocked/offline -->
+  <script defer src="https://www.verovio.org/javascript/latest/verovio-toolkit-wasm.js"></script>
+  <script src="midi-musicxml.js"></script>
+  <script src="stemscribe.js"></script>
+</body>
+</html>

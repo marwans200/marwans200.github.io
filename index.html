@@ -1,58 +1,326 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pocket Studio – Guitar Pedals &amp; Amp for Android</title>
-<style>
-  :root { --bg: #0e0f11; --panel: #17191c; --text: #eceff1; --dim: #8a9199; --accent: #e5482f; --stroke: #2c3036; }
-  @media (prefers-color-scheme: light) { :root { --bg: #f4f5f7; --panel: #ffffff; --text: #14171b; --dim: #5d6570; --stroke: #d6dae0; } }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 740px; margin: 0 auto; padding: 48px 18px 64px; }
-  h1 { margin: 0 0 6px; font-size: 32px; letter-spacing: -0.02em; }
-  h1 span { color: var(--accent); }
-  .sub { color: var(--dim); margin: 0 0 28px; font-size: 17px; }
-  section { background: var(--panel); border: 1px solid var(--stroke); border-radius: 14px; padding: 18px 20px; margin: 0 0 14px; }
-  h2 { font-size: 17px; margin: 0 0 8px; }
-  p, ul { margin: 0; }
-  ul { padding-left: 20px; color: var(--dim); }
-  li { margin: 4px 0; }
-  a { color: var(--accent); text-decoration: none; font-weight: 600; }
-  a:hover { text-decoration: underline; }
-  .links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 22px; font-size: 14px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>marwans200 — Audio DSP, Hardware, VR &amp; Systems</title>
+  <meta name="description" content="Marwan Abdul Azeez (marwans200) — Audio DSP tools, embedded Arduino/ESP32 hardware, SteamVR drivers, and StemScribe Web.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main>
-  <h1><span>Pocket Studio</span></h1>
-  <p class="sub">Low-latency USB guitar pedalboard, amp simulator, and 24-bit WAV recorder for Android.</p>
+  <div class="bg-grid" aria-hidden="true"></div>
 
-  <section>
-    <h2>About the App</h2>
-    <p>Pocket Studio communicates directly with class-compliant UAC1 and UAC2 USB audio interfaces over USB OTG, bypassing Android's standard audio path for responsive, playable guitar processing—with optional routing to phone speakers or headphones.</p>
-  </section>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">marwans200</span>
+        <span class="brand-tag mono">github.io</span>
+      </a>
 
-  <section>
-    <h2>Features</h2>
-    <ul>
-      <li>32 guitar effects (drives, dynamics, filters, modulation, pitch/detune, delays, shimmer &amp; spring reverbs, lo-fi) with per-pedal gain</li>
-      <li>6 amp models &amp; cabinet simulations, custom pedalboards, presets, and JSON import/export</li>
-      <li>24-bit mono WAV recording with optional dry DI track</li>
-      <li>Hobby Mode for assigning Arduino potentiometers (with min/max clamping) and switches over USB serial</li>
-    </ul>
-  </section>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#tools">Tools</a>
+        <a href="#builds">Featured Builds</a>
+        <a href="#repos">GitHub Repos</a>
+        <a href="./stemscribe/" class="nav-pill">
+          <span class="led" aria-hidden="true"></span>
+          StemScribe Web
+        </a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <span aria-hidden="true">◐</span>
+        </button>
+      </nav>
+    </div>
+  </header>
 
-  <section>
-    <h2>Legal &amp; Support</h2>
-    <p>Read the <a href="https://marwans200.github.io/pocketstudio-privacy/">Pocket Studio Privacy Policy</a>.</p>
-    <p style="margin-top: 8px; color: var(--dim); font-size: 14px;">For support or interface compatibility reports, contact the developer through the Google Play Store listing.</p>
-  </section>
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="status-pill mono">
+          <span class="led" aria-hidden="true"></span>
+          BUILDING AUDIO DSP · EMBEDDED · VR · SYSTEMS
+        </div>
+        <h1>
+          Marwan Abdul Azeez
+          <span class="hero-subline">Tinkering with <span class="accent">sound</span>, <span class="accent-cyan">silicon</span>, and <span class="accent">virtual worlds</span>.</span>
+        </h1>
+        <p class="lead">
+          Hobbyist engineer building low-latency Android audio apps, Arduino &amp; ESP32 hardware controllers, custom OpenVR drivers, and browser-ready music tools.
+        </p>
 
-  <div class="links">
-    <a href="https://marwans200.github.io/pocketstudio-privacy/">Privacy Policy</a>
-    <a href="https://marwans200.github.io/app-ads.txt">app-ads.txt</a>
-  </div>
-</main>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./stemscribe/">
+            <span>Launch StemScribe Web</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/marwans200" target="_blank" rel="noopener">
+            <span>github.com/marwans200</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn-ghost" href="./pocketstudio/">Pocket Studio</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel card" aria-label="Developer profile card">
+        <div class="profile-row">
+          <img
+            id="gh-avatar"
+            class="avatar"
+            src="https://avatars.githubusercontent.com/u/130072051?v=4"
+            alt="Marwan Abdul Azeez GitHub avatar"
+            width="64"
+            height="64"
+            loading="eager"
+          >
+          <div>
+            <div class="profile-name">Marwan Abdul Azeez</div>
+            <a class="profile-handle mono" href="https://github.com/marwans200" target="_blank" rel="noopener">@marwans200</a>
+          </div>
+        </div>
+
+        <div class="telemetry-grid">
+          <div class="telemetry-cell">
+            <span class="telemetry-label mono">PUBLIC REPOS</span>
+            <span class="telemetry-val" id="gh-repo-count">9</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label mono">WEB TOOL</span>
+            <span class="telemetry-val accent">StemScribe</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label mono">FOCUS</span>
+            <span class="telemetry-val">DSP / Embedded</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label mono">VR STACK</span>
+            <span class="telemetry-val accent-cyan">OpenVR / GLES</span>
+          </div>
+        </div>
+
+        <div class="mini-spectrum" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Live Web Tool Spotlight -->
+    <section id="tools" class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow mono">01 // RUN IN YOUR BROWSER</span>
+          <h2>Interactive Web Tool</h2>
+        </div>
+        <a class="text-link mono" href="./stemscribe/">Open full workspace →</a>
+      </div>
+
+      <article class="card spotlight-card">
+        <div class="spotlight-main">
+          <div class="badge-row">
+            <span class="badge badge-live">LIVE WEB EDITION</span>
+            <span class="badge">100% Client-Side</span>
+            <span class="badge">Web Audio + MusicXML</span>
+          </div>
+          <h3>StemScribe Web — Audio-to-MIDI &amp; Sheet Music Transcriber</h3>
+          <p>
+            Adapted from the local Windows <strong>StemScribe</strong> app (PySide6 + Demucs + Basic Pitch ONNX). Drop in any audio file or test the built-in synth riffs right in your browser: isolate frequency/Mid-Side bands, transcribe pitched notes &amp; drum hits, suppress distorted guitar overtones, preview on an interactive piano roll, render sheet music, and export <code>.mid</code>, <code>.musicxml</code>, <code>.svg</code>, or <code>.wav</code>.
+          </p>
+          <ul class="feature-chips">
+            <li>DSP Band &amp; Mid/Side Isolation</li>
+            <li>Distortion Harmonic Suppression (+12/+19/+24)</li>
+            <li>Monophonic Lead &amp; 1/16 Quantize</li>
+            <li>MIDI + Sheet Music Export</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="./stemscribe/">Open StemScribe Web →</a>
+            <a class="btn btn-secondary" href="./stemscribe/#demo">Try Built-in Guitar Riff Demo</a>
+          </div>
+        </div>
+
+        <div class="spotlight-preview" aria-hidden="true">
+          <div class="preview-topbar mono">
+            <span>STEMSCRIBE // WEB ENGINE</span>
+            <span class="accent">BPM 120 · 4/4</span>
+          </div>
+          <div class="preview-lanes">
+            <div class="lane">
+              <span class="lane-label mono">GUITAR</span>
+              <div class="lane-bars">
+                <i style="left:4%;width:14%"></i>
+                <i style="left:22%;width:10%"></i>
+                <i style="left:36%;width:18%"></i>
+                <i style="left:58%;width:12%"></i>
+                <i style="left:74%;width:20%"></i>
+              </div>
+            </div>
+            <div class="lane">
+              <span class="lane-label mono">BASS</span>
+              <div class="lane-bars cyan">
+                <i style="left:4%;width:20%"></i>
+                <i style="left:28%;width:20%"></i>
+                <i style="left:52%;width:20%"></i>
+                <i style="left:76%;width:18%"></i>
+              </div>
+            </div>
+            <div class="lane">
+              <span class="lane-label mono">DRUMS</span>
+              <div class="lane-bars green">
+                <i style="left:4%;width:5%"></i>
+                <i style="left:16%;width:5%"></i>
+                <i style="left:28%;width:5%"></i>
+                <i style="left:40%;width:5%"></i>
+                <i style="left:52%;width:5%"></i>
+                <i style="left:64%;width:5%"></i>
+                <i style="left:76%;width:5%"></i>
+                <i style="left:88%;width:5%"></i>
+              </div>
+            </div>
+          </div>
+          <div class="preview-foot mono">
+            <span>100% local · zero upload</span>
+            <span>.MID / .MUSICXML / .WAV</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="builds" class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow mono">02 // SELECTED TOOLS &amp; BUILDS</span>
+          <h2>Featured Projects</h2>
+        </div>
+      </div>
+
+      <div class="featured-grid">
+        <article class="card project-card">
+          <div class="card-top">
+            <span class="tag mono">ANDROID · AUDIO DSP</span>
+            <span class="card-year mono">USB OTG</span>
+          </div>
+          <h3>Pocket Studio</h3>
+          <p>
+            Low-latency USB guitar pedalboard, amp simulator, and 24-bit WAV recorder for Android. Communicates directly with UAC1/UAC2 USB audio interfaces with 32 effects, 6 amp/cab models, and Arduino USB-serial Hobby Mode.
+          </p>
+          <div class="tech-row mono">
+            <span>UAC1/UAC2</span>
+            <span>32 Pedals</span>
+            <span>24-bit WAV</span>
+            <span>Arduino Serial</span>
+          </div>
+          <div class="card-links">
+            <a href="./pocketstudio/">App Page →</a>
+            <a href="https://marwans200.github.io/pocketstudio-privacy/" target="_blank" rel="noopener">Privacy Policy ↗</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="card-top">
+            <span class="tag tag-cyan mono">STEAMVR · C++17 · ANDROID</span>
+            <span class="card-year mono">200Hz+ IMU</span>
+          </div>
+          <h3>CardboardVR</h3>
+          <p>
+            Stream SteamVR games to an Android phone in a Google Cardboard headset over Wi-Fi or wired USB ADB. Features a native C++17 OpenVR virtual display driver, Media Foundation H.264 encoding, OpenGL ES 3.0 barrel distortion, and mouse/keyboard hand-controller emulation.
+          </p>
+          <div class="tech-row mono">
+            <span>OpenVR C++17</span>
+            <span>H.264 / GLES 3.0</span>
+            <span>UDP 5556</span>
+            <span>ADB Tunnel</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/marwans200/OpenVR-Mar" target="_blank" rel="noopener">OpenVR-Mar Repo ↗</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="card-top">
+            <span class="tag tag-green mono">ARDUINO · WINDOWS · ANDROID</span>
+            <span class="card-year mono">115200 BAUD</span>
+          </div>
+          <h3>Arduino Media Meter</h3>
+          <p>
+            Streams active media playback percentage (<code>0.0–100.0</code>) from Windows Media Transport Controls and Android <code>MediaSessionManager</code> over USB serial / OTG to drive an analog PWM meter on pin 11 with gamma correction.
+          </p>
+          <div class="tech-row mono">
+            <span>Arduino PWM</span>
+            <span>Python Tray</span>
+            <span>Kotlin OTG</span>
+            <span>WinRT</span>
+          </div>
+          <div class="card-links">
+            <span class="muted mono">Local Hardware Build</span>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="card-top">
+            <span class="tag mono">PYTHON · ML · PYSIDE6</span>
+            <span class="card-year mono">DESKTOP</span>
+          </div>
+          <h3>StemScribe Desktop</h3>
+          <p>
+            100% offline ML instrument separator and sheet music transcriber for Windows. Separates vocals, drums, bass, guitar, piano, and other using Demucs, transcribes stems via Basic Pitch ONNX, and engraves PDF/MusicXML scores via music21 &amp; Verovio.
+          </p>
+          <div class="tech-row mono">
+            <span>Demucs 6-Stem</span>
+            <span>Basic Pitch ONNX</span>
+            <span>Verovio</span>
+            <span>PySide6</span>
+          </div>
+          <div class="card-links">
+            <a href="./stemscribe/">Try Web Edition →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GitHub Repositories -->
+    <section id="repos" class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow mono">03 // GITHUB PROFILE</span>
+          <h2>Repositories on GitHub</h2>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter repositories by category">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="hardware" type="button">Hardware &amp; Arduino</button>
+          <button class="filter-btn" data-filter="vr" type="button">VR &amp; Shaders</button>
+          <button class="filter-btn" data-filter="audio" type="button">Audio &amp; Apps</button>
+          <button class="filter-btn" data-filter="systems" type="button">Systems &amp; Tools</button>
+        </div>
+      </div>
+
+      <div id="repo-grid" class="repo-grid">
+        <!-- Populated by app.js with static fallback + live GitHub API hydration -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Marwan Abdul Azeez</strong>
+        <span class="muted"> · </span>
+        <a class="mono" href="https://github.com/marwans200" target="_blank" rel="noopener">@marwans200</a>
+      </div>
+      <div class="footer-links">
+        <a href="./stemscribe/">StemScribe Web</a>
+        <a href="./pocketstudio/">Pocket Studio</a>
+        <a href="https://marwans200.github.io/pocketstudio-privacy/" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="./app-ads.txt">app-ads.txt</a>
+        <a href="https://github.com/marwans200/marwans200.github.io" target="_blank" rel="noopener">Source ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
