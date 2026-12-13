@@ -18,6 +18,25 @@
   // Known public repositories on github.com/marwans200 (fallback + metadata enrichment)
   const REPOS = [
     {
+      name: "omniconvert",
+      description: "Universal File Converter, Resizer, Compressor, Audio Extractor & Editor (Web Studio + Android App)",
+      html_url: "https://github.com/marwans200/omniconvert",
+      homepage: "https://marwans200.github.io/omniconvert/",
+      language: "Kotlin",
+      category: "audio",
+      updated_at: "2026-12-13",
+      stars: 0,
+    },
+    {
+      name: "Stem-Scribe",
+      description: "Local ML instrument separator and sheet music transcriber.",
+      html_url: "https://github.com/marwans200/Stem-Scribe",
+      language: "Python",
+      category: "audio",
+      updated_at: "2026-12-13",
+      stars: 0,
+    },
+    {
       name: "Arduino-Drums",
       description: "A basic MIDI Drum using an Arduino Nano and piezoelectrics!",
       html_url: "https://github.com/marwans200/Arduino-Drums",
@@ -104,6 +123,11 @@
 
   const CATEGORY_BY_REPO = Object.fromEntries(REPOS.map((r) => [r.name, r.category]));
   const FALLBACK_DESC = Object.fromEntries(REPOS.map((r) => [r.name, r.description]));
+  const LIVE_PAGES = {
+    omniconvert: "https://marwans200.github.io/omniconvert/",
+    "pocketstudio-privacy": "https://marwans200.github.io/pocketstudio-privacy/",
+    "marwans200.github.io": "https://marwans200.github.io/",
+  };
 
   let activeFilter = "all";
   let repoList = [...REPOS];
@@ -192,7 +216,7 @@
             name: r.name,
             description: r.description || FALLBACK_DESC[r.name] || "Project repository on GitHub.",
             html_url: r.html_url,
-            homepage: r.homepage || (r.name === "pocketstudio-privacy" ? "https://marwans200.github.io/pocketstudio-privacy/" : ""),
+            homepage: r.homepage || LIVE_PAGES[r.name] || "",
             language: r.language || (r.name === "OpenVR-Mar" ? "OpenVR" : "Code"),
             category: CATEGORY_BY_REPO[r.name] || "systems",
             updated_at: r.updated_at,

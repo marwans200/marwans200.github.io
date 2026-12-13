@@ -663,7 +663,7 @@ h1, h2, h3 {
 /* Featured Grid */
 .featured-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -921,7 +921,6 @@ h1, h2, h3 {
   .hero,
   .about-grid,
   .spotlight-card,
-  .featured-grid,
   .repo-grid {
     grid-template-columns: 1fr 1fr;
   }
